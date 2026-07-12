@@ -1,0 +1,6 @@
+# Build artifacts - build from source (see README) or use a release.
+*.o
+*.exe
+
+# Runtime log written next to the .exe
+KTF-MC-Config.log
