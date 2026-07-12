@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KTF-MC-Config Help</title>
+<style>
+    body { font-family: Arial, Helvetica, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 16px; color: #1a1a2e; }
+    h1 { color: #1a1a2e; border-bottom: 3px solid #95B5FF; padding-bottom: 8px; }
+    h2 { color: #1a1a2e; border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-top: 32px; }
+    h3 { color: #2a2a4e; margin-top: 24px; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+    th, td { border: 1px solid #ccc; padding: 4px 8px; text-align: left; }
+    th { background: #95B5FF; color: #1a1a2e; }
+    tr:nth-child(even) { background: #f4f7ff; }
+    code { background: #eee; padding: 1px 5px; border-radius: 3px; font-family: Consolas, monospace; }
+    .toc a { display: block; margin: 4px 0; }
+    .note { background: #fff8dc; border-left: 4px solid #FFFF00; padding: 8px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+
+<h1>KTF-MC-Config Help</h1>
+<p>A Windows tool for connecting to a MeshCore node over serial, viewing its
+current status, and sending configuration/query commands to it.</p>
+
+<div class="toc">
+<a href="#using">Using KTF-MC-Config</a>
+<a href="#grid">Reading the Status Grid</a>
+<a href="#commands">Sending Commands</a>
+<a href="#log">The Log File</a>
+<a href="#reference">MeshCore CLI Command Reference</a>
+</div>
+
+<h2 id="using">Using KTF-MC-Config</h2>
+<p>Pick your node's COM port from the dropdown at the top and click
+<b>Connect</b>. The button turns green once connected. On connect, the app
+automatically queries the node for its name, firmware version, board type,
+owner info, public key, location, role, repeat setting, radio frequency,
+and TX power - these populate the grid near the top of the window. Every
+other supported query ("get ..." commands, plus <code>neighbors</code>) runs
+automatically too, with results appearing in the scrolling panel below the
+grid.</p>
+<p>Click <b>Disconnect</b> (same button, now green) to close the port.</p>
+
+<h2 id="grid">Reading the Status Grid</h2>
+<p>The grid at the top always shows the same ten fields, in this layout:</p>
+<table>
+<tr><td>Name</td><td>Board</td><td></td></tr>
+<tr><td colspan="3">Ver</td></tr>
+<tr><td colspan="3">Owner</td></tr>
+<tr><td>Public Key</td><td>Lat</td><td>Lon</td></tr>
+<tr><td>Role</td><td>Repeat Flag</td><td>Freq</td></tr>
+</table>
+<p>Public Key is shown truncated to its first 8 characters (enough to
+recognize the node, not the full key). These ten values never also appear
+in the results panel below - everything else does.</p>
+
+<h2 id="commands">Sending Commands</h2>
+<p>Below the results panel, each MeshCore command category (Operational,
+Radio, System, Routing, ACL, Region, GPS, Sensors, Bridge, etc.) has its own
+row: a dropdown (showing the category name until you pick a command), an
+optional parameter field, and a Send button. Only one command can be "in
+flight" at a time - all rows disable while the startup batch or a manual
+send is running, and the Send button for whichever command is active turns
+red until its reply comes back (or it times out).</p>
+<p>You can also pick a command from the <b>Commands</b> menu at the top of
+the window - this just selects it in the right category's dropdown (and
+moves focus there) rather than sending it immediately, so you still get a
+chance to fill in a parameter before clicking Send.</p>
+<div class="note">Commands that take a combined parameter (e.g. <code>set
+radio</code> wants <code>freq,bw,sf,cr</code>) expect you to type the whole
+thing into the parameter field exactly as MeshCore's CLI expects it.</div>
+
+<h2 id="log">The Log File</h2>
+<p>There's no on-screen traffic log - instead, every command sent and every
+line received is written to <code>KTF-MC-Config.log</code> next to the
+.exe, one timestamped line per entry, appended forever across runs. Check
+this file if a value in the results panel looks wrong and you want to see
+exactly what the node actually sent back.</p>
+
+<h2 id="reference">MeshCore CLI Command Reference</h2>
+<p>The tables below list every command this app knows about, grouped the
+same way as the category rows and the Commands menu. "Sends" is the literal
+text sent to the node (a parameter, if any, is appended after a space).
+This mirrors MeshCore's own CLI command reference; see
+<a href="https://docs.meshcore.io/cli_commands/">docs.meshcore.io/cli_commands</a>
+for the authoritative, up-to-date version straight from the MeshCore
+project.</p>
+
+<h3>Operational</h3>
+<table>
+<tr><th>Command</th><th>Sends</th><th>Parameter?</th></tr>
+<tr><td>Reboot</td><td><code>reboot</code></td><td>—</td></tr>
+<tr><td>Power Off</td><td><code>poweroff</code></td><td>—</td></tr>
+<tr><td>Reset Clock &amp; Reboot</td><td><code>clkreboot</code></td><td>—</td></tr>
+<tr><td>Sync Clock With Remote Device</td><td><code>clock sync</code></td><td>—</td></tr>
+<tr><td>Display Current UTC Time</td><td><code>clock</code></td><td>—</td></tr>
+<tr><td>Set Time (epoch seconds)</td><td><code>time</code></td><td>Yes</td></tr>
+<tr><td>Start OTA Firmware Update</td><td><code>start ota</code></td><td>—</td></tr>
+<tr><td>Erase / Factory Reset (DESTRUCTIVE)</td><td><code>erase</code></td><td>—</td></tr>
+</table>
+<h3>Neighbors</h3>
+<table>
+<tr><th>Command</th><th>Sends</th><th>Parameter?</th></tr>
+<tr><td>List Nearby Neighbors</td><td><code>neighbors</code></td><td>—</td></tr>
+<tr><td>Send Flood Advert</td><td><code>advert</code></td><td>—</td></tr>
+<tr><td>Send Zero-Hop Advert</td><td><code>advert.zerohop</code></td><td>—</td></tr>
+<tr><td>Remove Neighbor (pubkey prefix)</td><td><code>neighbor.remove</code></td><td>Yes</td></tr>
+<tr><td>Discover Zero-Hop Neighbors</td><td><code>discover.neighbors</code></td><td>—</td></tr>
+</table>
+<h3>Statistics</h3>
+<table>
+<tr><th>Command</th><th>Sends</th><th>Parameter?</th></tr>
+<tr><td>Clear Stats</td><td><code>clear stats</code></td><td>—</td></tr>
+<tr><td>System Stats</td><td><code>stats-core</code></td><td>—</td></tr>
+<tr><td>Radio Stats</td><td><code>stats-radio</code></td><td>—</td></tr>
+<tr><td>Packet Stats</td><td><code>stats-packets</code></td><td>—</td></tr>
+</table>
+<h3>Logging</h3>
+<table>
+<tr><th>Command</th><th>Sends</th><th>Parameter?</th></tr>
+<tr><td>Start RX Log Capture</td><td><code>log start</code></td><td>—</td></tr>
+<tr><td>Stop RX Log Capture</td><td><code>log stop</code></td><td>—</td></tr>
+<tr><td>Erase Captured Log</td><td><code>log erase</code></td><td>—</td></tr>
+<tr><td>Print Captured Log</td><td><code>log</code></td><td>—</td></tr>
+</table>
+<h3>Info</h3>
+<table>
+<tr><th>Command</th><th>Sends</th><th>Parameter?</th></tr>
+<tr><td>Get Firmware Version</td><td><code>ver</code></td><td>—</td></tr>
+<tr><td>Show Hardware/Board Name</td><td><code>board</code></td><td>—</td></tr>
+</table>
+<h3>Radio</h3>
+<table>
+<tr><th>Command</th><th>Sends</th><th>Parameter?</th></tr>
+<tr><td>Get Radio Params</td><td><code>get radio</code></td><td>—</td></tr>
+<tr><td>Set Radio Params (freq,bw,sf,cr)</td><td><code>set radio</code></td><td>Yes</td></tr>
+<tr><td>Get TX Power</td><td><code>get tx</code></td><td>—</td></tr>
+<tr><td>Set TX Power (dBm)</td><td><code>set tx</code></td><td>Yes</td></tr>
+<tr><td>Temp Radio Params (freq,bw,sf,cr,mins)</td><td><code>tempradio</code></td><td>Yes</td></tr>
+<tr><td>Get Frequency</td><td><code>get freq</code></td><td>—</td></tr>
+<tr><td>Set Frequency (MHz)</td><td><code>set freq</code></td><td>Yes</td></tr>
+<tr><td>Get RX Boosted Gain Mode</td><td><code>get radio.rxgain</code></td><td>—</td></tr>
+<tr><td>Set RX Boosted Gain Mode (on/off)</td><td><code>set radio.rxgain</code></td><td>Yes</td></tr>
+</table>
+<h3>System</h3>
+<table>
+<tr><th>Command</th><th>Sends</th><th>Parameter?</th></tr>
+<tr><td>Get Node Name</td><td><code>get name</code></td><td>—</td></tr>
+<tr><td>Set Node Name</td><td><code>set name</code></td><td>Yes</td></tr>
+<tr><td>Get Latitude</td><td><code>get lat</code></td><td>—</td></tr>
+<tr><td>Set Latitude</td><td><code>set lat</code></td><td>Yes</td></tr>
+<tr><td>Get Longitude</td><td><code>get lon</code></td><td>—</td></tr>
+<tr><td>Set Longitude</td><td><code>set lon</code></td><td>Yes</td></tr>
+<tr><td>Get Identity/Private Key</td><td><code>get prv.key</code></td><td>—</td></tr>
+<tr><td>Set Identity/Private Key (hex)</td><td><code>set prv.key</code></td><td>Yes</td></tr>
+<tr><td>Change Admin Password</td><td><code>password</code></td><td>Yes</td></tr>
+<tr><td>Get Guest Password</td><td><code>get guest.password</code></td><td>—</td></tr>
+<tr><td>Set Guest Password</td><td><code>set guest.password</code></td><td>Yes</td></tr>
+<tr><td>Get Owner Info</td><td><code>get owner.info</code></td><td>—</td></tr>
+<tr><td>Set Owner Info</td><td><code>set owner.info</code></td><td>Yes</td></tr>
+<tr><td>Get Battery ADC Multiplier</td><td><code>get adc.multiplier</code></td><td>—</td></tr>
+<tr><td>Set Battery ADC Multiplier</td><td><code>set adc.multiplier</code></td><td>Yes</td></tr>
+<tr><td>Get Public Key</td><td><code>get public.key</code></td><td>—</td></tr>
+<tr><td>Get Role</td><td><code>get role</code></td><td>—</td></tr>
+<tr><td>Get Power Saving Status</td><td><code>powersaving</code></td><td>—</td></tr>
+<tr><td>Power Saving On</td><td><code>powersaving on</code></td><td>—</td></tr>
+<tr><td>Power Saving Off</td><td><code>powersaving off</code></td><td>—</td></tr>
+</table>
+<h3>Routing</h3>
+<table>
+<tr><th>Command</th><th>Sends</th><th>Parameter?</th></tr>
+<tr><td>Get Repeat Flag</td><td><code>get repeat</code></td><td>—</td></tr>
+<tr><td>Set Repeat Flag (on/off)</td><td><code>set repeat</code></td><td>Yes</td></tr>
+<tr><td>Get Advert Path Hash Mode</td><td><code>get path.hash.mode</code></td><td>—</td></tr>
+<tr><td>Set Advert Path Hash Mode (0-2)</td><td><code>set path.hash.mode</code></td><td>Yes</td></tr>
+<tr><td>Get Loop Detection</td><td><code>get loop.detect</code></td><td>—</td></tr>
+<tr><td>Set Loop Detection</td><td><code>set loop.detect</code></td><td>Yes</td></tr>
+<tr><td>Get Flood TX Delay Factor</td><td><code>get txdelay</code></td><td>—</td></tr>
+<tr><td>Set Flood TX Delay Factor</td><td><code>set txdelay</code></td><td>Yes</td></tr>
+<tr><td>Get Direct TX Delay Factor</td><td><code>get direct.txdelay</code></td><td>—</td></tr>
+<tr><td>Set Direct TX Delay Factor</td><td><code>set direct.txdelay</code></td><td>Yes</td></tr>
+<tr><td>Get RX Processing Delay (experimental)</td><td><code>get rxdelay</code></td><td>—</td></tr>
+<tr><td>Set RX Processing Delay (experimental)</td><td><code>set rxdelay</code></td><td>Yes</td></tr>
+<tr><td>Get Duty Cycle Limit</td><td><code>get dutycycle</code></td><td>—</td></tr>
+<tr><td>Set Duty Cycle Limit (1-100)</td><td><code>set dutycycle</code></td><td>Yes</td></tr>
+<tr><td>Get Airtime Factor (deprecated)</td><td><code>get af</code></td><td>—</td></tr>
+<tr><td>Set Airtime Factor (deprecated)</td><td><code>set af</code></td><td>Yes</td></tr>
+<tr><td>Get Local Interference Threshold</td><td><code>get int.thresh</code></td><td>—</td></tr>
+<tr><td>Set Local Interference Threshold</td><td><code>set int.thresh</code></td><td>Yes</td></tr>
+<tr><td>Get AGC Reset Interval</td><td><code>get agc.reset.interval</code></td><td>—</td></tr>
+<tr><td>Set AGC Reset Interval</td><td><code>set agc.reset.interval</code></td><td>Yes</td></tr>
+<tr><td>Get Multi-Acks</td><td><code>get multi.acks</code></td><td>—</td></tr>
+<tr><td>Set Multi-Acks (0/1)</td><td><code>set multi.acks</code></td><td>Yes</td></tr>
+<tr><td>Get Flood Advert Interval (hrs)</td><td><code>get flood.advert.interval</code></td><td>—</td></tr>
+<tr><td>Set Flood Advert Interval (hrs)</td><td><code>set flood.advert.interval</code></td><td>Yes</td></tr>
+<tr><td>Get Zero-Hop Advert Interval (mins)</td><td><code>get advert.interval</code></td><td>—</td></tr>
+<tr><td>Set Zero-Hop Advert Interval (mins)</td><td><code>set advert.interval</code></td><td>Yes</td></tr>
+<tr><td>Get Flood Max Hops</td><td><code>get flood.max</code></td><td>—</td></tr>
+<tr><td>Set Flood Max Hops (0-64)</td><td><code>set flood.max</code></td><td>Yes</td></tr>
+<tr><td>Get Unscoped Flood Max Hops</td><td><code>get flood.max.unscoped</code></td><td>—</td></tr>
+<tr><td>Set Unscoped Flood Max Hops (0-64)</td><td><code>set flood.max.unscoped</code></td><td>Yes</td></tr>
+<tr><td>Get Advert Flood Max Hops</td><td><code>get flood.max.advert</code></td><td>—</td></tr>
+<tr><td>Set Advert Flood Max Hops (0-64)</td><td><code>set flood.max.advert</code></td><td>Yes</td></tr>
+</table>
+<h3>ACL</h3>
+<table>
+<tr><th>Command</th><th>Sends</th><th>Parameter?</th></tr>
+<tr><td>Set Companion Permission (pubkey perm)</td><td><code>setperm</code></td><td>Yes</td></tr>
+<tr><td>Get ACL</td><td><code>get acl</code></td><td>—</td></tr>
+<tr><td>Get Read-Only Flag</td><td><code>get allow.read.only</code></td><td>—</td></tr>
+<tr><td>Set Read-Only Flag (on/off)</td><td><code>set allow.read.only</code></td><td>Yes</td></tr>
+</table>
+<h3>Region</h3>
+<table>
+<tr><th>Command</th><th>Sends</th><th>Parameter?</th></tr>
+<tr><td>Region Save</td><td><code>region save</code></td><td>—</td></tr>
+<tr><td>Region Allow (name or *)</td><td><code>region allowf</code></td><td>Yes</td></tr>
+<tr><td>Region Deny (name or *)</td><td><code>region denyf</code></td><td>Yes</td></tr>
+<tr><td>Region Info (name or *)</td><td><code>region get</code></td><td>Yes</td></tr>
+<tr><td>Get Home Region</td><td><code>region home</code></td><td>—</td></tr>
+<tr><td>Set Home Region</td><td><code>region home</code></td><td>Yes</td></tr>
+<tr><td>Get Default Scope Region</td><td><code>region default</code></td><td>—</td></tr>
+<tr><td>Set Default Scope Region</td><td><code>region default</code></td><td>Yes</td></tr>
+<tr><td>Create Region (name [parent])</td><td><code>region put</code></td><td>Yes</td></tr>
+<tr><td>Define Region Hierarchy (tokens)</td><td><code>region def</code></td><td>Yes</td></tr>
+<tr><td>Remove Region (name)</td><td><code>region remove</code></td><td>Yes</td></tr>
+<tr><td>List Regions (allowed/denied)</td><td><code>region list</code></td><td>Yes</td></tr>
+<tr><td>Dump All Regions</td><td><code>region</code></td><td>—</td></tr>
+</table>
+<h3>GPS</h3>
+<table>
+<tr><th>Command</th><th>Sends</th><th>Parameter?</th></tr>
+<tr><td>Get GPS State</td><td><code>gps</code></td><td>—</td></tr>
+<tr><td>Set GPS State (on/off)</td><td><code>gps</code></td><td>Yes</td></tr>
+<tr><td>Sync Clock With GPS</td><td><code>gps sync</code></td><td>—</td></tr>
+<tr><td>Set Location From GPS</td><td><code>gps setloc</code></td><td>—</td></tr>
+<tr><td>Get GPS Advert Policy</td><td><code>gps advert</code></td><td>—</td></tr>
+<tr><td>Set GPS Advert Policy (none/share/prefs)</td><td><code>gps advert</code></td><td>Yes</td></tr>
+</table>
+<h3>Sensors</h3>
+<table>
+<tr><th>Command</th><th>Sends</th><th>Parameter?</th></tr>
+<tr><td>List Sensors</td><td><code>sensor list</code></td><td>—</td></tr>
+<tr><td>Get Sensor Value (key)</td><td><code>sensor get</code></td><td>Yes</td></tr>
+<tr><td>Set Sensor Value (key value)</td><td><code>sensor set</code></td><td>Yes</td></tr>
+</table>
+<h3>Bridge</h3>
+<table>
+<tr><th>Command</th><th>Sends</th><th>Parameter?</th></tr>
+<tr><td>Get Bridge Type</td><td><code>get bridge.type</code></td><td>—</td></tr>
+<tr><td>Get Bridge Enabled</td><td><code>get bridge.enabled</code></td><td>—</td></tr>
+<tr><td>Set Bridge Enabled (on/off)</td><td><code>set bridge.enabled</code></td><td>Yes</td></tr>
+<tr><td>Get Bridge Delay (ms)</td><td><code>get bridge.delay</code></td><td>—</td></tr>
+<tr><td>Set Bridge Delay (0-10000 ms)</td><td><code>set bridge.delay</code></td><td>Yes</td></tr>
+<tr><td>Get Bridge Source</td><td><code>get bridge.source</code></td><td>—</td></tr>
+<tr><td>Set Bridge Source (logRx/logTx)</td><td><code>set bridge.source</code></td><td>Yes</td></tr>
+<tr><td>Get Bridge Baud (RS-232)</td><td><code>get bridge.baud</code></td><td>—</td></tr>
+<tr><td>Set Bridge Baud (RS-232)</td><td><code>set bridge.baud</code></td><td>Yes</td></tr>
+<tr><td>Get Bridge Channel (ESPNow)</td><td><code>get bridge.channel</code></td><td>—</td></tr>
+<tr><td>Set Bridge Channel (ESPNow)</td><td><code>set bridge.channel</code></td><td>Yes</td></tr>
+<tr><td>Get ESP-Now Secret</td><td><code>get bridge.secret</code></td><td>—</td></tr>
+<tr><td>Set ESP-Now Secret</td><td><code>set bridge.secret</code></td><td>Yes</td></tr>
+<tr><td>Get Bootloader Version (nRF52)</td><td><code>get bootloader.ver</code></td><td>—</td></tr>
+<tr><td>Get Power Mgmt Support</td><td><code>get pwrmgt.support</code></td><td>—</td></tr>
+<tr><td>Get Power Source</td><td><code>get pwrmgt.source</code></td><td>—</td></tr>
+<tr><td>Get Boot/Shutdown Reason</td><td><code>get pwrmgt.bootreason</code></td><td>—</td></tr>
+<tr><td>Get Boot Voltage</td><td><code>get pwrmgt.bootmv</code></td><td>—</td></tr>
+</table>
+
+</body>
+</html>

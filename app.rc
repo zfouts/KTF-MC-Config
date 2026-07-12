@@ -1,0 +1,302 @@
+#include <windows.h>
+#include "resource.h"
+
+// Embeds app.manifest as the executable's manifest resource, so Common
+// Controls v6 (themed look) is used without needing a separate .manifest
+// file shipped alongside the .exe.
+1 24 "app.manifest"
+
+// Requires an app.ico file in this folder - see README for how to get one.
+// (Build will fail with "app.ico: No such file" until you add it.)
+IDI_APPICON ICON "app.ico"
+
+IDR_MAINMENU MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Connect",       ID_FILE_CONNECT
+        MENUITEM "&Disconnect",    ID_FILE_DISCONNECT
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit",          ID_FILE_EXIT
+    END
+    POPUP "&Commands"
+    BEGIN
+        POPUP "Operational"
+        BEGIN
+            MENUITEM "Reboot", 4000
+            MENUITEM "Power Off", 4001
+            MENUITEM "Reset Clock && Reboot", 4002
+            MENUITEM "Sync Clock With Remote Device", 4003
+            MENUITEM "Display Current UTC Time", 4004
+            MENUITEM "Set Time (epoch seconds)", 4005
+            MENUITEM "Start OTA Firmware Update", 4006
+            MENUITEM "Erase / Factory Reset (DESTRUCTIVE)", 4007
+        END
+        POPUP "Neighbors"
+        BEGIN
+            MENUITEM "List Nearby Neighbors", 4100
+            MENUITEM "Send Flood Advert", 4101
+            MENUITEM "Send Zero-Hop Advert", 4102
+            MENUITEM "Remove Neighbor (pubkey prefix)", 4103
+            MENUITEM "Discover Zero-Hop Neighbors", 4104
+        END
+        POPUP "Statistics"
+        BEGIN
+            MENUITEM "Clear Stats", 4200
+            MENUITEM "System Stats", 4201
+            MENUITEM "Radio Stats", 4202
+            MENUITEM "Packet Stats", 4203
+        END
+        POPUP "Logging"
+        BEGIN
+            MENUITEM "Start RX Log Capture", 4300
+            MENUITEM "Stop RX Log Capture", 4301
+            MENUITEM "Erase Captured Log", 4302
+            MENUITEM "Print Captured Log", 4303
+        END
+        POPUP "Info"
+        BEGIN
+            MENUITEM "Get Firmware Version", 4400
+            MENUITEM "Show Hardware/Board Name", 4401
+        END
+        POPUP "Radio"
+        BEGIN
+            MENUITEM "Get Radio Params", 4500
+            MENUITEM "Set Radio Params (freq,bw,sf,cr)", 4501
+            MENUITEM "Get TX Power", 4502
+            MENUITEM "Set TX Power (dBm)", 4503
+            MENUITEM "Temp Radio Params (freq,bw,sf,cr,mins)", 4504
+            MENUITEM "Get Frequency", 4505
+            MENUITEM "Set Frequency (MHz)", 4506
+            MENUITEM "Get RX Boosted Gain Mode", 4507
+            MENUITEM "Set RX Boosted Gain Mode (on/off)", 4508
+        END
+        POPUP "System"
+        BEGIN
+            MENUITEM "Get Node Name", 4600
+            MENUITEM "Set Node Name", 4601
+            MENUITEM "Get Latitude", 4602
+            MENUITEM "Set Latitude", 4603
+            MENUITEM "Get Longitude", 4604
+            MENUITEM "Set Longitude", 4605
+            MENUITEM "Get Identity/Private Key", 4606
+            MENUITEM "Set Identity/Private Key (hex)", 4607
+            MENUITEM "Change Admin Password", 4608
+            MENUITEM "Get Guest Password", 4609
+            MENUITEM "Set Guest Password", 4610
+            MENUITEM "Get Owner Info", 4611
+            MENUITEM "Set Owner Info", 4612
+            MENUITEM "Get Battery ADC Multiplier", 4613
+            MENUITEM "Set Battery ADC Multiplier", 4614
+            MENUITEM "Get Public Key", 4615
+            MENUITEM "Get Role", 4616
+            MENUITEM "Get Power Saving Status", 4617
+            MENUITEM "Power Saving On", 4618
+            MENUITEM "Power Saving Off", 4619
+        END
+        POPUP "Routing"
+        BEGIN
+            MENUITEM "Get Repeat Flag", 4700
+            MENUITEM "Set Repeat Flag (on/off)", 4701
+            MENUITEM "Get Advert Path Hash Mode", 4702
+            MENUITEM "Set Advert Path Hash Mode (0-2)", 4703
+            MENUITEM "Get Loop Detection", 4704
+            MENUITEM "Set Loop Detection", 4705
+            MENUITEM "Get Flood TX Delay Factor", 4706
+            MENUITEM "Set Flood TX Delay Factor", 4707
+            MENUITEM "Get Direct TX Delay Factor", 4708
+            MENUITEM "Set Direct TX Delay Factor", 4709
+            MENUITEM "Get RX Processing Delay (experimental)", 4710
+            MENUITEM "Set RX Processing Delay (experimental)", 4711
+            MENUITEM "Get Duty Cycle Limit", 4712
+            MENUITEM "Set Duty Cycle Limit (1-100)", 4713
+            MENUITEM "Get Airtime Factor (deprecated)", 4714
+            MENUITEM "Set Airtime Factor (deprecated)", 4715
+            MENUITEM "Get Local Interference Threshold", 4716
+            MENUITEM "Set Local Interference Threshold", 4717
+            MENUITEM "Get AGC Reset Interval", 4718
+            MENUITEM "Set AGC Reset Interval", 4719
+            MENUITEM "Get Multi-Acks", 4720
+            MENUITEM "Set Multi-Acks (0/1)", 4721
+            MENUITEM "Get Flood Advert Interval (hrs)", 4722
+            MENUITEM "Set Flood Advert Interval (hrs)", 4723
+            MENUITEM "Get Zero-Hop Advert Interval (mins)", 4724
+            MENUITEM "Set Zero-Hop Advert Interval (mins)", 4725
+            MENUITEM "Get Flood Max Hops", 4726
+            MENUITEM "Set Flood Max Hops (0-64)", 4727
+            MENUITEM "Get Unscoped Flood Max Hops", 4728
+            MENUITEM "Set Unscoped Flood Max Hops (0-64)", 4729
+            MENUITEM "Get Advert Flood Max Hops", 4730
+            MENUITEM "Set Advert Flood Max Hops (0-64)", 4731
+        END
+        POPUP "ACL"
+        BEGIN
+            MENUITEM "Set Companion Permission (pubkey perm)", 4800
+            MENUITEM "Get ACL", 4801
+            MENUITEM "Get Read-Only Flag", 4802
+            MENUITEM "Set Read-Only Flag (on/off)", 4803
+        END
+        POPUP "Region"
+        BEGIN
+            MENUITEM "Region Save", 4900
+            MENUITEM "Region Allow (name or *)", 4901
+            MENUITEM "Region Deny (name or *)", 4902
+            MENUITEM "Region Info (name or *)", 4903
+            MENUITEM "Get Home Region", 4904
+            MENUITEM "Set Home Region", 4905
+            MENUITEM "Get Default Scope Region", 4906
+            MENUITEM "Set Default Scope Region", 4907
+            MENUITEM "Create Region (name [parent])", 4908
+            MENUITEM "Define Region Hierarchy (tokens)", 4909
+            MENUITEM "Remove Region (name)", 4910
+            MENUITEM "List Regions (allowed/denied)", 4911
+            MENUITEM "Dump All Regions", 4912
+        END
+        POPUP "GPS"
+        BEGIN
+            MENUITEM "Get GPS State", 5000
+            MENUITEM "Set GPS State (on/off)", 5001
+            MENUITEM "Sync Clock With GPS", 5002
+            MENUITEM "Set Location From GPS", 5003
+            MENUITEM "Get GPS Advert Policy", 5004
+            MENUITEM "Set GPS Advert Policy (none/share/prefs)", 5005
+        END
+        POPUP "Sensors"
+        BEGIN
+            MENUITEM "List Sensors", 5100
+            MENUITEM "Get Sensor Value (key)", 5101
+            MENUITEM "Set Sensor Value (key value)", 5102
+        END
+        POPUP "Bridge"
+        BEGIN
+            MENUITEM "Get Bridge Type", 5200
+            MENUITEM "Get Bridge Enabled", 5201
+            MENUITEM "Set Bridge Enabled (on/off)", 5202
+            MENUITEM "Get Bridge Delay (ms)", 5203
+            MENUITEM "Set Bridge Delay (0-10000 ms)", 5204
+            MENUITEM "Get Bridge Source", 5205
+            MENUITEM "Set Bridge Source (logRx/logTx)", 5206
+            MENUITEM "Get Bridge Baud (RS-232)", 5207
+            MENUITEM "Set Bridge Baud (RS-232)", 5208
+            MENUITEM "Get Bridge Channel (ESPNow)", 5209
+            MENUITEM "Set Bridge Channel (ESPNow)", 5210
+            MENUITEM "Get ESP-Now Secret", 5211
+            MENUITEM "Set ESP-Now Secret", 5212
+            MENUITEM "Get Bootloader Version (nRF52)", 5213
+            MENUITEM "Get Power Mgmt Support", 5214
+            MENUITEM "Get Power Source", 5215
+            MENUITEM "Get Boot/Shutdown Reason", 5216
+            MENUITEM "Get Boot Voltage", 5217
+        END
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&MeshCore / App Help",  ID_HELP_DOCS
+        MENUITEM "&About",                ID_HELP_ABOUT
+    END
+END
+
+IDD_MAIN DIALOGEX 0, 0, 480, 540
+STYLE DS_SETFONT | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_THICKFRAME
+CAPTION "KTF-MC-Config"
+MENU IDR_MAINMENU
+FONT 9, "Segoe UI"
+BEGIN
+    // --- COM port / connect row ---
+    LTEXT           "COM Port:", -1, 10, 10, 40, 10
+    COMBOBOX        IDC_COMBO_PORT, 55, 8, 100, 100,
+                    CBS_DROPDOWNLIST | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "Connect", IDC_BUTTON_CONNECT, "BUTTON",
+                    BS_OWNERDRAW | WS_TABSTOP, 165, 7, 70, 16
+    LTEXT           "", IDC_STATIC_STATUS, 245, 10, 225, 10
+
+    // --- Static node-info grid ---
+    LTEXT           "Name",        -1, 10,  28, 110, 10
+    LTEXT           "Board",       -1, 130, 28, 110, 10
+    LTEXT           "",            IDC_STATIC_VAL_NAME,  10,  40, 110, 10
+    LTEXT           "",            IDC_STATIC_VAL_BOARD, 130, 40, 110, 10
+
+    LTEXT           "",            IDC_STATIC_VAL_VER,   10,  54, 460, 10
+
+    // Owner info can be a long, variable string (grid square + free-text
+    // comment) - shown as "Owner: <value>" on one control, tall enough to
+    // wrap to a second line rather than truncating if it's long.
+    LTEXT           "",            IDC_STATIC_VAL_OWNER, 10,  68, 460, 20
+
+    LTEXT           "Public Key",  -1, 10,  92, 110, 10
+    LTEXT           "Lat",         -1, 130, 92, 110, 10
+    LTEXT           "Lon",         -1, 250, 92, 110, 10
+    LTEXT           "",            IDC_STATIC_VAL_PUBKEY, 10,  104, 110, 10
+    LTEXT           "",            IDC_STATIC_VAL_LAT,    130, 104, 110, 10
+    LTEXT           "",            IDC_STATIC_VAL_LON,    250, 104, 110, 10
+
+    LTEXT           "Role",        -1, 10,  118, 110, 10
+    LTEXT           "Repeat Flag", -1, 130, 118, 110, 10
+    LTEXT           "Freq",        -1, 250, 118, 110, 10
+    LTEXT           "Tx Power",    -1, 370, 118, 100, 10
+    LTEXT           "",            IDC_STATIC_VAL_ROLE,    10,  130, 110, 10
+    LTEXT           "",            IDC_STATIC_VAL_REPEAT,  130, 130, 110, 10
+    LTEXT           "",            IDC_STATIC_VAL_FREQ,    250, 130, 110, 10
+    LTEXT           "",            IDC_STATIC_VAL_TXPOWER, 370, 130, 100, 10
+
+    // --- Results panel (everything not shown in the grid above) ---
+    CONTROL         "", IDC_EDIT_RESULTS, "EDIT",
+                    ES_MULTILINE | ES_AUTOVSCROLL | ES_READONLY | WS_VSCROLL | WS_BORDER,
+                    10, 144, 460, 120
+
+    // --- Per-category command rows: combo (shows category name until a
+    // command is picked) + param field + Send button. Order must match
+    // kCategories in main.cpp. ---
+    // 0 Operational
+    COMBOBOX        IDC_CAT_COMBO_BASE+0, 10, 268, 160, 100, CBS_DROPDOWNLIST | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_CAT_PARAM_BASE+0, 175, 268, 190, 14, ES_AUTOHSCROLL
+    CONTROL         "Send", IDC_CAT_SEND_BASE+0, "BUTTON", BS_OWNERDRAW | WS_TABSTOP, 370, 268, 50, 14
+    // 1 Neighbors
+    COMBOBOX        IDC_CAT_COMBO_BASE+1, 10, 288, 160, 100, CBS_DROPDOWNLIST | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_CAT_PARAM_BASE+1, 175, 288, 190, 14, ES_AUTOHSCROLL
+    CONTROL         "Send", IDC_CAT_SEND_BASE+1, "BUTTON", BS_OWNERDRAW | WS_TABSTOP, 370, 288, 50, 14
+    // 2 Statistics
+    COMBOBOX        IDC_CAT_COMBO_BASE+2, 10, 308, 160, 100, CBS_DROPDOWNLIST | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_CAT_PARAM_BASE+2, 175, 308, 190, 14, ES_AUTOHSCROLL
+    CONTROL         "Send", IDC_CAT_SEND_BASE+2, "BUTTON", BS_OWNERDRAW | WS_TABSTOP, 370, 308, 50, 14
+    // 3 Logging
+    COMBOBOX        IDC_CAT_COMBO_BASE+3, 10, 328, 160, 100, CBS_DROPDOWNLIST | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_CAT_PARAM_BASE+3, 175, 328, 190, 14, ES_AUTOHSCROLL
+    CONTROL         "Send", IDC_CAT_SEND_BASE+3, "BUTTON", BS_OWNERDRAW | WS_TABSTOP, 370, 328, 50, 14
+    // 4 Info
+    COMBOBOX        IDC_CAT_COMBO_BASE+4, 10, 348, 160, 100, CBS_DROPDOWNLIST | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_CAT_PARAM_BASE+4, 175, 348, 190, 14, ES_AUTOHSCROLL
+    CONTROL         "Send", IDC_CAT_SEND_BASE+4, "BUTTON", BS_OWNERDRAW | WS_TABSTOP, 370, 348, 50, 14
+    // 5 Radio
+    COMBOBOX        IDC_CAT_COMBO_BASE+5, 10, 368, 160, 100, CBS_DROPDOWNLIST | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_CAT_PARAM_BASE+5, 175, 368, 190, 14, ES_AUTOHSCROLL
+    CONTROL         "Send", IDC_CAT_SEND_BASE+5, "BUTTON", BS_OWNERDRAW | WS_TABSTOP, 370, 368, 50, 14
+    // 6 System
+    COMBOBOX        IDC_CAT_COMBO_BASE+6, 10, 388, 160, 100, CBS_DROPDOWNLIST | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_CAT_PARAM_BASE+6, 175, 388, 190, 14, ES_AUTOHSCROLL
+    CONTROL         "Send", IDC_CAT_SEND_BASE+6, "BUTTON", BS_OWNERDRAW | WS_TABSTOP, 370, 388, 50, 14
+    // 7 Routing
+    COMBOBOX        IDC_CAT_COMBO_BASE+7, 10, 408, 160, 100, CBS_DROPDOWNLIST | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_CAT_PARAM_BASE+7, 175, 408, 190, 14, ES_AUTOHSCROLL
+    CONTROL         "Send", IDC_CAT_SEND_BASE+7, "BUTTON", BS_OWNERDRAW | WS_TABSTOP, 370, 408, 50, 14
+    // 8 ACL
+    COMBOBOX        IDC_CAT_COMBO_BASE+8, 10, 428, 160, 100, CBS_DROPDOWNLIST | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_CAT_PARAM_BASE+8, 175, 428, 190, 14, ES_AUTOHSCROLL
+    CONTROL         "Send", IDC_CAT_SEND_BASE+8, "BUTTON", BS_OWNERDRAW | WS_TABSTOP, 370, 428, 50, 14
+    // 9 Region
+    COMBOBOX        IDC_CAT_COMBO_BASE+9, 10, 448, 160, 100, CBS_DROPDOWNLIST | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_CAT_PARAM_BASE+9, 175, 448, 190, 14, ES_AUTOHSCROLL
+    CONTROL         "Send", IDC_CAT_SEND_BASE+9, "BUTTON", BS_OWNERDRAW | WS_TABSTOP, 370, 448, 50, 14
+    // 10 GPS
+    COMBOBOX        IDC_CAT_COMBO_BASE+10, 10, 468, 160, 100, CBS_DROPDOWNLIST | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_CAT_PARAM_BASE+10, 175, 468, 190, 14, ES_AUTOHSCROLL
+    CONTROL         "Send", IDC_CAT_SEND_BASE+10, "BUTTON", BS_OWNERDRAW | WS_TABSTOP, 370, 468, 50, 14
+    // 11 Sensors
+    COMBOBOX        IDC_CAT_COMBO_BASE+11, 10, 488, 160, 100, CBS_DROPDOWNLIST | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_CAT_PARAM_BASE+11, 175, 488, 190, 14, ES_AUTOHSCROLL
+    CONTROL         "Send", IDC_CAT_SEND_BASE+11, "BUTTON", BS_OWNERDRAW | WS_TABSTOP, 370, 488, 50, 14
+    // 12 Bridge
+    COMBOBOX        IDC_CAT_COMBO_BASE+12, 10, 508, 160, 100, CBS_DROPDOWNLIST | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_CAT_PARAM_BASE+12, 175, 508, 190, 14, ES_AUTOHSCROLL
+    CONTROL         "Send", IDC_CAT_SEND_BASE+12, "BUTTON", BS_OWNERDRAW | WS_TABSTOP, 370, 508, 50, 14
+END
