@@ -6,8 +6,8 @@ GCC/MinGW-w64, and links statically so the `.exe` runs on a bare machine
 with no extra DLLs alongside it.
 
 It talks to the plain-text CLI spoken by MeshCore repeater, room-server,
-and sensor firmware over a COM port. (Companion firmware — the kind paired
-with the phone app — has no text CLI and cannot be configured with this
+and sensor firmware over a COM port. (Companion firmware, the kind paired
+with the phone app, has no text CLI and cannot be configured with this
 tool.)
 
 ## Build
@@ -37,7 +37,7 @@ For a 32-bit build (only needed for 32-bit Windows 7):
 make CXX=i686-w64-mingw32-g++ WINDRES=i686-w64-mingw32-windres
 ```
 
-Use MinGW-w64 specifically — the old 32-bit-only mingw.org toolchain lacks
+Use MinGW-w64 specifically: the old 32-bit-only mingw.org toolchain lacks
 the modern Win32/commctrl headers this needs.
 
 Build artifacts (`*.o`, `*.exe`) are not tracked in git; build from source
@@ -61,7 +61,7 @@ or download a packaged release.
   echo filtering, timeouts) is appended with timestamps to
   `KTF-MC-Config.log` next to the `.exe`.
 - **Help → App Help** opens `KTF-MC-Config-Help.html` in the default
-  browser — keep that file next to the `.exe`. It covers the app plus a
+  browser; keep that file next to the `.exe`. It covers the app plus a
   full command reference.
 
 ## Files
@@ -81,7 +81,7 @@ or download a packaged release.
 - `CommandTable.h` follows the MeshCore CLI command reference
   (<https://docs.meshcore.io/cli_commands/>). When firmware commands
   change, edit it **and** regenerate the Commands menu in `app.rc` and the
-  reference table in `KTF-MC-Config-Help.html` to match — they are not
+  reference table in `KTF-MC-Config-Help.html` to match; they are not
   derived automatically at build time.
 - `SerialPort.cpp` deliberately uses plain synchronous
   `ReadFile`/`WriteFile` with short `COMMTIMEOUTS`, not overlapped I/O.
@@ -93,16 +93,17 @@ or download a packaged release.
   timeout per command.
 - `app.ico` is a placeholder, not the official MeshCore logo. To replace
   it: download `https://cdn.jsdelivr.net/gh/selfhst/icons/svg/meshcore.svg`,
-  convert to a multi-resolution `.ico` (at least 16/32/48/256 px — e.g.
+  convert to a multi-resolution `.ico` (at least 16/32/48/256 px, e.g.
   `magick meshcore.svg -define icon:auto-resize=16,32,48,256 app.ico`),
   overwrite `app.ico`, and rebuild (the icon is baked in at build time).
 
-## Cross-platform port
+## Authorship
 
-A Go reimplementation of this tool — same command catalog, native GUI on
-Windows/macOS/Linux plus browser and headless CLI modes — lives at
-<https://github.com/zfouts/k5ktf-mesh>.
+KTF-MC-Config was created entirely by Jim (K5KTF), with assistance from
+Claude, Anthropic's AI assistant. A human was in the loop every step of
+the way: the design, the requirements, all testing on real MeshCore
+hardware, and every decision about what shipped were Jim's.
 
 ## License
 
-GPLv3 — see [LICENSE](LICENSE).
+GPLv3, see [LICENSE](LICENSE).
